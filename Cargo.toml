@@ -1,0 +1,28 @@
+[package]
+name = "glossary-ir"
+version = "0.1.0"
+edition = "2024"
+description = "Serde IR types for the Dolfin glossary pipeline and import interfaces"
+license = "MIT"
+keywords = ["semantic-web", "ontology", "dolfin", "knowledge-graph", "language"]
+categories = ["compilers", "parsing"]
+homepage = "https://www.dolfin.fr"
+repository = "https://github.com/dolfin-team/glossary-ir"
+readme = "README.md"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+# Only for `import::imported_ontology`; the glossary UIs leave it off.
+rowl = { version = "0.2.0", default-features = false, features = ["iana-tz"], optional = true }
+# Only for `artifact-hash`.
+sha2 = { version = "0.10", optional = true }
+hex = { version = "0.4", optional = true }
+
+[features]
+# SHA-256 identity of an import artifact (lock.json / urn:import-artifact:<hash>).
+artifact-hash = ["dep:sha2", "dep:hex"]
+
+[dev-dependencies]
+serde_json = { version = "1" }
+# `bare_field_text_is_at_least_1` reads real bounds; not behind the `rowl` feature.
+rowl = { version = "0.2.0", default-features = false, features = ["iana-tz"] }
